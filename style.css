@@ -1,528 +1,431 @@
-/* Variables CSS */
-:root {
-    --primary-color: #2a6fdb; /* Azul marino */
-    --secondary-color: #0d2138; /* Azul oscuro */
-    --accent-color: #21a1f1; /* Azul claro */
-    --text-color: #333;
-    --light-text-color: #f4f4f4;
-    --background-color: #eef4f9; /* Fondo claro */
-    --card-background: #fff;
-    --border-color: #ddd;
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --transition-speed: 0.3s;
-    --radius-small: 5px;
-    --radius-medium: 8px;
-}
-
-/* Reset básico y estilos generales */
+/* Reset & Fuentes Globales */
 *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap');
+
+/* --- Variables de Diseño Refinadas --- */
+:root {
+  --primary-color: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-glow: rgba(59, 130, 246, 0.25);
+  --accent-color: #f59e0b;
+  --accent-dark: #d97706;
+  
+  --surface-color: #ffffff;
+  --background-color: #f8fafc;
+  --border-color: #e5e7eb;
+  
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-on-primary: #ffffff;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-inset: inset 0 2px 4px 0 rgba(0,0,0,0.05);
+
+  --border-radius-sm: 0.375rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 0.75rem;
+
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body {
-    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-    line-height: 1.6;
-    color: var(--text-color);
-    background-color: var(--background-color);
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
-/* Encabezado */
-.header {
-    background-color: var(--secondary-color);
-    color: var(--light-text-color);
-    padding: 2rem 1rem;
-    text-align: center;
-    box-shadow: 0 4px 8px var(--shadow-color);
-    position: relative;
+/* --- Header --- */
+header {
+  background-color: var(--surface-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem 2.5rem;
+  margin: 2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-md);
 }
 
-.main-title {
-    font-size: 2.8rem;
-    margin-bottom: 0.5rem;
-    letter-spacing: 0.05em;
-    font-weight: 700;
+header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-.main-description {
-    font-size: 1.2rem;
-    max-width: 800px;
-    margin: 0 auto 1.5rem;
-    opacity: 0.9;
+header p {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
 }
 
-.icon-button {
-    background: none;
-    border: none;
-    color: var(--accent-color);
-    cursor: pointer;
-    font-size: 1.2rem;
-    margin-left: 0.5rem;
-    transition: color var(--transition-speed) ease;
-    vertical-align: middle;
+/* --- Controles (Filtros, etc.) --- */
+.language-selector, .filters {
+  margin: 20px 0;
 }
 
-.icon-button:hover {
-    color: #fff;
+.language-selector label, .filters label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
 }
 
-.icon-button svg {
-    width: 24px;
-    height: 24px;
+.language-selector select, .filters select {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-size: 1rem;
+  background-color: var(--surface-color);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
 }
 
-/* Controles de filtro e idioma */
-.filters-and-lang {
-    display: flex;
-    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
-    justify-content: center;
-    gap: 1.5rem; /* Espacio entre el selector de idioma y los filtros */
-    margin-top: 1.5rem;
-    padding: 0 1rem;
+.language-selector select:focus, .filters select:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
-.language-selector select {
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--primary-color);
-    border-radius: var(--radius-small);
-    background-color: var(--card-background);
-    color: var(--text-color);
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all var(--transition-speed) ease;
-    appearance: none; /* Oculta la flecha nativa */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232a6fdb'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.7rem center;
-    background-size: 1em;
+/* --- Galería de Productos --- */
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2.5rem 0;
 }
 
-.language-selector select:hover,
-.language-selector select:focus {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(33, 161, 241, 0.3);
-    outline: none;
+.product-card {
+  background-color: var(--surface-color);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-slow);
+  display: flex;
+  flex-direction: column;
 }
 
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8rem;
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
 }
 
-.filter-btn {
-    background-color: var(--primary-color);
-    color: var(--light-text-color);
-    border: none;
-    padding: 0.8rem 1.2rem;
-    border-radius: var(--radius-small);
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+.product-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
-.filter-btn:hover {
-    background-color: var(--accent-color);
-    transform: translateY(-2px);
+.product-info h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
 }
 
-.filter-btn.active {
-    background-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+.product-info .description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex-grow: 1;
+  margin-bottom: 1rem;
 }
 
-/* Galería de obras */
-.gallery-container {
-    flex-grow: 1; /* Permite que el contenedor de la galería ocupe el espacio disponible */
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 2rem auto;
-    width: 100%;
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  cursor: pointer;
 }
 
-.artwork-card {
-    background-color: var(--card-background);
-    border-radius: var(--radius-medium);
-    box-shadow: 0 4px 12px var(--shadow-color);
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%; /* Asegura que todas las tarjetas tengan la misma altura si el contenido lo permite */
+.product-card:hover img {
+  transform: scale(1.05);
 }
 
-.artwork-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px var(--shadow-color);
-}
-
-.artwork-card img {
-    width: 100%;
-    height: 250px; /* Altura fija para las imágenes */
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid var(--border-color);
-    transition: transform var(--transition-speed) ease;
-}
-
-.artwork-card:hover img {
-    transform: scale(1.03);
-}
-
-.artwork-info {
-    padding: 1rem;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.artwork-info h3 {
-    font-size: 1.4rem;
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
-    word-break: break-word; /* Rompe palabras largas */
-}
-
-.artwork-info p {
-    font-size: 0.95rem;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-    flex-grow: 1;
-}
-
-.artwork-info span.category {
-    display: inline-block;
-    background-color: var(--accent-color);
-    color: var(--light-text-color);
-    padding: 0.3em 0.7em;
-    border-radius: var(--radius-small);
-    font-size: 0.8rem;
-    font-weight: 500;
-    margin-top: 0.5rem;
-    align-self: flex-start;
-}
-
-/* Lightbox/Modal */
+/* --- Lightbox --- */
 .lightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.85);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 1rem;
 }
 
-.lightbox.open {
-    opacity: 1;
-    visibility: visible;
+.lightbox-content-wrapper {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
 .lightbox-content {
-    background-color: var(--card-background);
-    padding: 2rem;
-    border-radius: var(--radius-medium);
-    max-width: 900px;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    transform: scale(0.9);
-    transition: transform var(--transition-speed) ease;
+  max-height: 70vh;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: zoomIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.lightbox.open .lightbox-content {
-    transform: scale(1);
+.close-btn, .nav-btn {
+  position: absolute;
+  color: var(--text-on-primary);
+  cursor: pointer;
+  background-color: rgba(17, 24, 39, 0.5);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.lightbox-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: none;
-    border: none;
-    font-size: 2rem;
-    color: var(--text-color);
-    cursor: pointer;
-    transition: color var(--transition-speed) ease;
-    padding: 0.5rem;
-    line-height: 1;
+.close-btn:hover, .nav-btn:hover {
+  background-color: rgba(17, 24, 39, 0.75);
+  transform: scale(1.1);
 }
 
-.lightbox-close:hover {
-    color: var(--primary-color);
+.close-btn { 
+  top: -10px; 
+  right: -10px; 
+  width: 40px; 
+  height: 40px; 
+  font-size: 24px; 
 }
 
-.lightbox-image {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto 1.5rem;
-    border-radius: var(--radius-small);
+.nav-btn { 
+  top: 50%; 
+  transform: translateY(-50%); 
+  width: 44px; 
+  height: 44px; 
+  font-size: 28px; 
 }
 
-.lightbox-title {
-    font-size: 2rem;
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
-    word-break: break-word;
-    display: inline-block; /* Para alinear con el botón de TTS */
-    vertical-align: middle;
+.prev { left: -60px; }
+.next { right: -60px; }
+
+.lightbox-info {
+  background-color: var(--surface-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  animation: fadeIn 0.5s 0.2s ease-out backwards;
 }
 
-.lightbox-description {
-    font-size: 1.1rem;
-    color: var(--text-color);
-    margin-bottom: 1.5rem;
+.lightbox-info h3 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
 }
 
-.lightbox .icon-button {
-    margin-left: 0.5rem;
-    color: var(--primary-color);
+.lightbox-info p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.5;
 }
 
-.lightbox .icon-button:hover {
-    color: var(--accent-color);
-}
-
-.lightbox-nav-buttons {
-    position: absolute;
-    top: 50%;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 0.5rem;
-    pointer-events: none; /* Permite clics a través de ellos */
-    transform: translateY(-50%);
-}
-
-.lightbox-nav-buttons button {
-    background-color: rgba(0, 0, 0, 0.5);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
-    pointer-events: auto; /* Habilita clics en los botones */
-}
-
-.lightbox-nav-buttons button:hover {
-    background-color: var(--accent-color);
-    transform: scale(1.1);
-}
-
-.lightbox-nav-buttons button svg {
-    width: 24px;
-    height: 24px;
-}
-
-/* Sección de comentarios */
+/* --- Comentarios --- */
 .comments-section {
-    margin-top: 2rem;
-    border-top: 1px solid var(--border-color);
-    padding-top: 1.5rem;
+  margin: 4rem 0;
+  text-align: center;
 }
 
-.comments-section h3 {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
+.comments-section h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+#comment {
+  width: 100%;
+  max-width: 520px;
+  height: 110px;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  margin-bottom: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: var(--transition-fast);
+}
+
+#comment:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.comments-section button {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color);
+  color: var(--text-on-primary);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.comments-section button:hover { 
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  margin-top: 4rem;
+}
+
+/* --- Animaciones --- */
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  header { 
+    flex-direction: column; 
+    text-align: center; 
+    gap: 1rem; 
+    padding: 1.5rem;
+  }
+  #gallery { 
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+  }
+  .nav-btn { 
+    display: none;
+  }
+  .lightbox-content { 
+    max-width: 100%; 
+  }
+  body {
+    padding: 1rem;
+  }
+}
+
+/* Botón de escuchar todo */
+#speak-all {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color);
+  color: var(--text-on-primary);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  margin: 10px 0;
+}
+
+#speak-all:hover { 
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+/* Estilos para comentarios en lightbox */
+.lightbox-comments {
+  margin-top: 1rem;
+  text-align: left;
+  width: 100%;
 }
 
 .comment-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .comment-form textarea {
-    width: 100%;
-    min-height: 80px;
-    padding: 0.8rem;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-small);
-    font-family: inherit;
-    font-size: 1rem;
-    resize: vertical;
-}
-
-.comment-form textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(42, 111, 219, 0.2);
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  resize: vertical;
+  min-height: 60px;
 }
 
 .comment-form button {
-    background-color: var(--primary-color);
-    color: var(--light-text-color);
-    border: none;
-    padding: 0.8rem 1.5rem;
-    border-radius: var(--radius-small);
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: background-color var(--transition-speed) ease;
-    align-self: flex-end;
+  align-self: flex-end;
+  padding: 0.5rem 1rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
 }
 
-.comment-form button:hover {
-    background-color: var(--accent-color);
-}
-
-.comments-list {
-    list-style: none;
-    padding: 0;
+.comment-list {
+  max-height: 200px;
+  overflow-y: auto;
 }
 
 .comment-item {
-    background-color: var(--background-color);
-    border: 1px solid var(--border-color);
-    padding: 1rem;
-    border-radius: var(--radius-small);
-    margin-bottom: 0.8rem;
-    position: relative;
+  background-color: var(--background-color);
+  padding: 0.5rem;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 0.5rem;
 }
 
-.comment-item strong {
-    color: var(--primary-color);
-    margin-right: 0.5rem;
+.comment-author {
+  font-weight: bold;
+  color: var(--primary-dark);
 }
 
-.comment-item small {
-    color: #666;
-    font-size: 0.85rem;
+.comment-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
-.comment-item p {
-    margin-top: 0.5rem;
-    font-size: 0.95rem;
-    word-break: break-word;
+.comment-text {
+  margin-top: 0.25rem;
 }
-
-/* Footer */
-.footer {
-    background-color: var(--secondary-color);
-    color: var(--light-text-color);
-    text-align: center;
-    padding: 1.5rem 1rem;
-    margin-top: 3rem; /* Espacio para separar del contenido */
-    font-size: 0.9rem;
-}
-
-/* Clases de utilidad */
-.hidden {
-    display: none !important;
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-}
-
-/* Accesibilidad: Alto contraste para el lightbox */
-@media (prefers-color-scheme: dark) {
-    /* Ajustes básicos para modo oscuro si se desea */
-    /*
-    :root {
-        --text-color: #f4f4f4;
-        --background-color: #1a1a1a;
-        --card-background: #2a2a2a;
-        --border-color: #444;
-        --shadow-color: rgba(0, 0, 0, 0.4);
-    }
-    */
-}
-
-/* Estilos específicos para alto contraste */
-@media (forced-colors: active) {
-    .lightbox-content {
-        border: 2px solid CanvasText; /* Borde visible en alto contraste */
-        background-color: Canvas; /* Fondo del sistema */
-        color: CanvasText; /* Texto del sistema */
-    }
-    .lightbox-close,
-    .lightbox-nav-buttons button,
-    .icon-button {
-        color: Highlight; /* Color de realce del sistema */
-        border: 1px solid Highlight;
-        background-color: Canvas;
-    }
-    .lightbox-close:hover,
-    .lightbox-nav-buttons button:hover,
-    .icon-button:hover {
-        background-color: Highlight;
-        color: HighlightText;
-    }
-    .filter-btn, .comment-form button {
-        background-color: ButtonFace;
-        color: ButtonText;
-        border: 1px solid ButtonText;
-    }
-    .filter-btn.active {
-        background-color: Highlight;
-        color: HighlightText;
-        border-color: Highlight;
-    }
-    select, textarea {
-        background-color: Field;
-        color: FieldText;
-        border-color: FieldText;
-    }
-    select:focus, textarea:focus {
-        border-color: Highlight;
-        outline: 1px solid Highlight;
-    }
-    .artwork-card {
-        border: 1px solid CanvasText;
-    }
-}
-
-/* Media Queries para Responsive Design */
-@media (max-width: 768px) {
-    .main-title {
-        font-size: 2rem;
-    }
-
-    .main-description {
-        font-size: 1rem;
-        padding: 0 1rem;
-    }
-
-    .filters-and-lang {
-        flex-direction: column;
-        gap: 1rem;
-    }

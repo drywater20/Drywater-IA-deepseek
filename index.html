@@ -1,109 +1,117 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="pageTitle">Galería de Arte Marino</title>
-    <meta name="description" data-translate="metaDescription" content="Explora una impresionante galería de arte inspirada en la vida marina.">
-    <meta name="keywords" content="arte marino, galería, peces, calamares, acuático, cuadros">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drywater Art | Galería de Arte Marino Digital</title>
+  <meta name="description" content="Colección exclusiva de arte marino generado por inteligencia artificial.">
+  <meta name="keywords" content="arte marino, arte digital, IA arte, arte oceánico, arte abstracto">
+  <meta name="author" content="Drywater Studio">
+  
+  <!-- Open Graph para redes sociales -->
+  <meta property="og:title" content="Drywater Art - Arte Marino por IA">
+  <meta property="og:description" content="Colección de arte marino digital generada por inteligencia artificial.">
+  <meta property="og:image" content="https://drywater-ia.netlify.app/imagenes/og-image.jpg">
+  <meta property="og:url" content="https://drywater-ia.netlify.app/">
+  <meta property="og:type" content="website">
 
-    <!-- Open Graph / Redes Sociales -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.tudominio.com/galeria-marina">
-    <meta property="og:title" data-translate="pageTitle" content="Galería de Arte Marino">
-    <meta property="og:description" data-translate="metaDescription" content="Explora una impresionante galería de arte inspirada en la vida marina.">
-    <meta property="og:image" content="https://www.tudominio.com/ruta/a/imagen-previa.jpg">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans&display=swap" rel="stylesheet">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.tudominio.com/galeria-marina">
-    <meta property="twitter:title" data-translate="pageTitle" content="Galería de Arte Marino">
-    <meta property="twitter:description" data-translate="metaDescription" content="Explora una impresionante galería de arte inspirada en la vida marina.">
-    <meta property="twitter:image" content="https://www.tudominio.com/ruta/a/imagen-previa.jpg">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header class="header">
-        <h1 class="main-title" data-translate="mainHeaderTitle">Galería de Arte Marino</h1>
-        <button id="readMainTitleBtn" class="icon-button" aria-label="Leer título principal" title="Leer título principal">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15.5v-11l9 5.5-9 5.5z"></path></svg>
-        </button>
-        <p class="main-description" data-translate="mainHeaderDescription">Sumérgete en la belleza del océano a través de estas obras de arte únicas.</p>
-        <button id="readMainDescriptionBtn" class="icon-button" aria-label="Leer descripción principal" title="Leer descripción principal">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15.5v-11l9 5.5-9 5.5z"></path></svg>
-        </button>
+  <header>
+    <h1 id="main-title">Galería de Arte</h1>
+    <p id="main-subtitle">Disfruta de una colección única de arte marino.</p>
+  </header>
 
-        <nav class="filters-and-lang">
-            <div class="language-selector">
-                <label for="languageSelect" class="sr-only" data-translate="selectLanguageLabel">Selecciona Idioma</label>
-                <select id="languageSelect" aria-label="Selector de idioma">
-                    <option value="es">Español</option>
-                    <option value="en">English</option>
-                    <option value="fr">Français</option>
-                    <option value="ja">日本語</option>
-                </select>
-            </div>
+  <!-- Botón de escuchar todo -->
+  <div style="text-align: center; margin: 10px 0;">
+    <button id="speak-all">Escuchar</button>
+  </div>
 
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all" data-translate="filterAll">Todas</button>
-                <button class="filter-btn" data-filter="peces" data-translate="filterFish">Peces</button>
-                <button class="filter-btn" data-filter="calamares" data-translate="filterSquids">Calamares</button>
-                <button class="filter-btn" data-filter="varios" data-translate="filterVarious">Varios</button>
-                <button class="filter-btn" data-filter="otros" data-translate="filterOthers">Otros</button>
-            </div>
-        </nav>
-    </header>
+  <!-- Selector de idioma -->
+  <div class="language-selector">
+    <label id="lang-label">Idioma:</label>
+    <select id="lang-select">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="ja">日本語</option>
+    </select>
+  </div>
 
-    <main class="gallery-container" id="galleryContainer" aria-live="polite">
-        <!-- Las tarjetas de las obras se cargarán aquí -->
-        <p id="loadingMessage" data-translate="loadingWorks">Cargando obras...</p>
-        <p id="errorMessage" class="hidden" data-translate="errorLoading">No se pudieron cargar las obras. Inténtalo de nuevo más tarde.</p>
-    </main>
+  <!-- Filtros -->
+  <div class="filters">
+    <label id="filter-label">Filtrar por estilo:</label>
+    <select id="style-filter">
+      <option value="all" id="option-all">todos</option>
+      <option value="peces" id="option-peces">peces</option>
+      <option value="calamares" id="option-calamares">calamares</option>
+      <option value="varios" id="option-varios">varios</option>
+      <option value="otros" id="option-otros">otros</option>
+    </select>
+  </div>
 
-    <!-- Lightbox/Modal -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
-        <div class="lightbox-content">
-            <button class="lightbox-close" aria-label="Cerrar lightbox" data-translate="closeLightboxBtn">
-                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
-            </button>
-            <div class="lightbox-nav-buttons">
-                <button class="lightbox-prev" aria-label="Obra anterior" data-translate="prevWorkBtn">
-                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></svg>
-                </button>
-                <button class="lightbox-next" aria-label="Obra siguiente" data-translate="nextWorkBtn">
-                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg>
-                </button>
-            </div>
-            <img id="lightboxImage" src="" alt="" loading="lazy">
-            <h2 id="lightboxTitle" class="lightbox-title"></h2>
-            <button id="readLightboxTitleBtn" class="icon-button" aria-label="Leer título de la obra" title="Leer título de la obra">
-                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15.5v-11l9 5.5-9 5.5z"></path></svg>
-            </button>
-            <p id="lightboxDescription" class="lightbox-description"></p>
-            <button id="readLightboxDescriptionBtn" class="icon-button" aria-label="Leer descripción de la obra" title="Leer descripción de la obra">
-                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15.5v-11l9 5.5-9 5.5z"></path></svg>
-            </button>
+  <!-- Texto introductorio -->
+  <section id="intro-text">
+    <p id="intro-paragraph">
+      Texto introducción.
+    </p>
+  </section>
 
-            <div class="comments-section">
-                <h3 data-translate="commentsSectionTitle">Comentarios</h3>
-                <form id="commentForm" class="comment-form">
-                    <label for="commentInput" class="sr-only" data-translate="commentInputLabel">Escribe tu comentario</label>
-                    <textarea id="commentInput" placeholder="Añade un comentario..." aria-label="Añade un comentario"></textarea>
-                    <button type="submit" data-translate="submitCommentBtn">Enviar Comentario</button>
-                </form>
-                <ul id="commentsList" class="comments-list">
-                    <!-- Los comentarios se cargarán aquí -->
-                </ul>
-            </div>
+  <!-- Galería -->
+  <main id="gallery">
+    <!-- Obras dinámicas -->
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+    <span class="nav-btn prev" onclick="changeImage(-1)">&#10094;</span>
+    <div class="lightbox-content-wrapper">
+      <img id="lightbox-img" class="lightbox-content">
+      <div class="lightbox-info">
+        <h3 id="lightbox-title">Título</h3>
+        <p id="lightbox-desc">Descripción</p>
+        
+        <!-- Sección de comentarios en lightbox -->
+        <div class="lightbox-comments">
+          <h4 id="comments-title">Comentarios</h4>
+          <div class="comment-form">
+            <textarea id="comment-input" placeholder="Escribe tu comentario..."></textarea>
+            <button id="submit-comment">Enviar</button>
+          </div>
+          <div id="comment-list" class="comment-list">
+            <!-- Los comentarios se cargarán aquí -->
+          </div>
         </div>
+      </div>
     </div>
+    <span class="nav-btn next" onclick="changeImage(1)">&#10095;</span>
+  </div>
 
-    <footer class="footer">
-        <p data-translate="footerText">&copy; 2023 Galería de Arte Marino. Todos los derechos reservados.</p>
-    </footer>
+  <!-- Comentarios generales -->
+  <section class="comments-section">
+    <form id="general-comment-form" style="text-align: center;">
+      <h2 id="comment-title">Comentarios:</h2>
+      <textarea name="comment" id="general-comment" placeholder="Escribe tu comentario aquí..." required></textarea>
+      <button type="submit" id="send-btn">Enviar</button>
+    </form>
+    <div id="general-comment-list">
+      <!-- Comentarios generales se cargarán aquí -->
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Drywater Studio. Todos los derechos reservados.</p>
+    <p>Arte tridimensional</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
 </body>
 </html>
