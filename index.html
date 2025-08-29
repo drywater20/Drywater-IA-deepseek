@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drywater Art | Galería de Arte Marino Digital</title>
+  <meta name="description" content="Colección exclusiva de arte marino generado por inteligencia artificial.">
+  <meta name="keywords" content="arte marino, arte digital, IA arte, arte oceánico, arte abstracto">
+  <meta name="author" content="Drywater Studio">
+  
+  <!-- Open Graph para redes sociales -->
+  <meta property="og:title" content="Drywater Art - Arte Marino por IA">
+  <meta property="og:description" content="Colección de arte marino digital generada por inteligencia artificial.">
+  <meta property="og:image" content="https://drywater-ia.netlify.app/imagenes/og-image.jpg">
+  <meta property="og:url" content="https://drywater-ia.netlify.app/">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1 id="main-title">Galería de Arte</h1>
+    <p id="main-subtitle">Disfruta de una colección única de arte marino.</p>
+  </header>
+
+  <!-- Botón de escuchar todo -->
+  <div style="text-align: center; margin: 10px 0;">
+    <button id="speak-all">Escuchar</button>
+  </div>
+
+  <!-- Selector de idioma -->
+  <div class="language-selector">
+    <label id="lang-label">Idioma:</label>
+    <select id="lang-select">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="ja">日本語</option>
+    </select>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters">
+    <label id="filter-label">Filtrar por estilo:</label>
+    <select id="style-filter">
+      <option value="all" id="option-all">todos</option>
+      <option value="peces" id="option-peces">peces</option>
+      <option value="calamares" id="option-calamares">calamares</option>
+      <option value="varios" id="option-varios">varios</option>
+      <option value="otros" id="option-otros">otros</option>
+    </select>
+  </div>
+
+  <!-- Texto introductorio -->
+  <section id="intro-text">
+    <p id="intro-paragraph">
+      Texto introducción.
+    </p>
+  </section>
+
+  <!-- Galería -->
+  <main id="gallery">
+    <!-- Obras dinámicas -->
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+    <span class="nav-btn prev" onclick="changeImage(-1)">&#10094;</span>
+    <div class="lightbox-content-wrapper">
+      <img id="lightbox-img" class="lightbox-content">
+      <div class="lightbox-info">
+        <h3 id="lightbox-title">Título</h3>
+        <p id="lightbox-desc">Descripción</p>
+        
+        <!-- Sección de comentarios en lightbox -->
+        <div class="lightbox-comments">
+          <h4 id="comments-title">Comentarios</h4>
+          <div class="comment-form">
+            <textarea id="comment-input" placeholder="Escribe tu comentario..."></textarea>
+            <button id="submit-comment">Enviar</button>
+          </div>
+          <div id="comment-list" class="comment-list">
+            <!-- Los comentarios se cargarán aquí -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="nav-btn next" onclick="changeImage(1)">&#10095;</span>
+  </div>
+
+  <!-- Comentarios generales -->
+  <section class="comments-section">
+    <form id="general-comment-form" style="text-align: center;">
+      <h2 id="comment-title">Comentarios:</h2>
+      <textarea name="comment" id="general-comment" placeholder="Escribe tu comentario aquí..." required></textarea>
+      <button type="submit" id="send-btn">Enviar</button>
+    </form>
+    <div id="general-comment-list">
+      <!-- Comentarios generales se cargarán aquí -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Drywater Studio. Todos los derechos reservados.</p>
+    <p>Arte tridimensional</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
